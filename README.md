@@ -12,8 +12,8 @@ TextWorldExpress 的 **Sorting** 与 **Map Reader** 两个任务上完成
 PRML_pj3/
 ├── plan.md / README.md
 ├── requirements.txt
-├── run.py                      # 官方测试入口（占位，待测试文件格式确定）
-├── third_party/                # 内置 TextWorldExpress 1.1.0 + py4j（无需联网）
+├── run.py                      # 共享评测入口（canonical JSONL；课程字段适配待确认）
+├── third_party/                # 内置 TextWorldExpress 1.1.0、Py4J Python/JAR runtime
 ├── code/
 │   ├── paths.py
 │   ├── env/{twx.py, prompt.py} # 环境封装、Qwen3 chat prompt、动作解析
@@ -151,13 +151,15 @@ bash scripts/eval_test.sh
 
 输出 `results/final_test.jsonl` 与 `.metrics.json`。
 
-**官方测试集**：测试文件尚未提供，`run.py` 目前是占位入口：
+**项目标准 JSONL 入口**：
 
 ```bash
-python run.py --help
+python run.py --model-dir model/grpo/merged \
+  --instances data/instances/test.jsonl \
+  --output results/final_test.jsonl --device cuda --max-actions 10
 ```
 
-待官方格式确定后再实现实例加载与字段映射。
+官方测试文件格式确定后，应增加字段适配，将官方记录转为项目标准实例行。回合执行、动作预算、模型加载、轨迹和指标继续复用同一实现。
 
 ## 结果
 
