@@ -21,9 +21,7 @@ from code.env.prompt import (  # noqa: E402
 )
 from code.env.protocol import MAX_ENV_ACTIONS, validate_action_limit  # noqa: E402
 from code.env.twx import TWXEnv  # noqa: E402
-from code.paths import RESULTS  # noqa: E402
 from code.eval.cli import build_parser  # noqa: E402
-from code.train.model import load_eval_model, set_seed  # noqa: E402
 
 
 @torch.inference_mode()
@@ -204,6 +202,8 @@ def evaluate(
 
 def main(argv: list[str] | None = None) -> None:
     args = build_parser().parse_args(argv)
+
+    from code.train.model import load_eval_model, set_seed
 
     set_seed(args.seed)
     instances = read_jsonl(Path(args.instances))

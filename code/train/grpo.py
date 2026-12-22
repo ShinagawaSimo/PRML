@@ -229,6 +229,7 @@ def main(argv: list[str] | None = None) -> None:
         "kl": args.kl,
         "max_actions": args.max_actions,
         "max_new_tokens": args.max_new_tokens,
+        "eval_every": args.eval_every,
         "observation_context": "contextual",
         "seed": args.seed,
         "buckets": [list(key) for key in BUCKETS],
@@ -241,15 +242,15 @@ def main(argv: list[str] | None = None) -> None:
             raise FileNotFoundError(f"resume run config is missing: {config_path}")
         with config_path.open(encoding="utf-8") as handle:
             saved_config = json.load(handle)
-        compatibility_keys = (
+        resume_config_keys = (
             "base_model", "updates", "group_size", "prompts_per_update",
             "micro_batch", "grad_accum", "lr", "clip", "kl", "max_actions",
-            "max_new_tokens", "seed", "eval_every", "buckets",
+            "max_new_tokens", "eval_every", "seed", "buckets",
             "observation_context",
         )
         changed = {
             key: (saved_config.get(key), config.get(key))
-            for key in compatibility_keys
+            for key in resume_config_keys
             if saved_config.get(key) != config.get(key)
         }
         if changed:

@@ -240,6 +240,8 @@ python -m code.train.grpo \
 
 300 update；dev 最佳 94.5%（update 250），实际耗时 8h38m。
 
+封存数值与服务器当前保留的逐题评测文件存在差异。服务器归档中 update 225 与 250 均为总体 95.0%，并记录 update 225 为最佳。核对细节与最终核验要求见 `report/EXPERIMENTS.md` 第 10 节。
+
 ---
 
 ## 9. 评测

@@ -39,7 +39,7 @@ PRML_pj3/
 
 ## 复现全流程
 
-以下命令均在**服务器**上、仓库根目录执行。
+以下命令均在**课程服务器**上、仓库根目录执行。训练和正式模型评测应在服务器 GPU 节点完成，本地工作区只维护代码、数据校验和文档。
 
 ### 0. 准备环境与权重（一次性）
 
@@ -49,7 +49,7 @@ cd ~/PRML_pj3
 # 安装用户级 JDK（无 root）；已安装可跳过
 bash scripts/setup_server.sh
 
-# 把课程提供的模型复制到项目 model/（约 7.6GB）
+# 在服务器上把课程提供的模型复制到项目 model/（约 7.6GB）
 mkdir -p model
 cp -a /shared/models/Qwen3-4B model/Qwen3-4B
 
@@ -169,6 +169,10 @@ python run.py --model-dir model/grpo/merged \
 | SFT | 94% | 90% | 92% | 0.13% |
 | GRPO | 98% | 91% | 94.5% | 0.00% |
 
+此表转录自封存的 v1.0 报告。服务器现存逐题归档显示 update 225 与 250 均为 Sorting 98%、Map Reader 92%、总体 95.0%，`result.json` 记录 update 225 为最佳。完整核对见 [`report/EXPERIMENTS.md`](report/EXPERIMENTS.md) 第 10 节。最终模型与课程官方测试结果仍待冻结。
+
+另有一轮独立训练种子确认候选。服务器上新 d3 清单为 72/72 主测题，均匀续训为 70/72，加权续训为 71/72，完整证据见 [`report/SEED1204_CONFIRMATION.json`](report/SEED1204_CONFIRMATION.json)。该候选尚未替换正式模型。
+
 详细表格、复现命令与数据位置见 [`report/EXPERIMENTS.md`](report/EXPERIMENTS.md)。
 
 ## 监控训练
@@ -189,3 +193,11 @@ cat model/grpo/result.json
 - 训练/评测/数据生成共用同一套 harness 和动作解析；
 - 运行时由 `third_party/` 提供，不依赖联网安装；
 - `data/`、`model/`、`results/`、`logs/` 不入库，按上面命令重建。
+
+## 本地回归测试
+
+在仓库根目录运行以下命令。测试覆盖公开观察拼接、动作预算边界、评测回合停止条件、格式修复、无效动作统计和实例间状态重置，不需要加载模型或启动 JVM。
+
+```bash
+python -m unittest discover -s tests
+```
